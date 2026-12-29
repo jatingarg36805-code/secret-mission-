@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Secret Mission</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand">🕵️ Secret Mission</div><div class="small">A dinner-party game</div></header>
+<main>
+  <section id="home" class="panel">
+    <h1>Play a Secret Mission</h1>
+    <p class="muted">Create a room as Game Master, or join a room with your friends.</p>
+    <div class="grid two">
+      <button id="showCreate" class="primary">Create game (GM)</button>
+      <button id="showJoin" class="secondary">Join game</button>
+    </div>
+    <div id="createBox" class="subpanel hidden">
+      <h2>Create a game</h2>
+      <label>Your name<input id="gmName" value="Game Master" maxlength="30"></label>
+      <button id="createGame" class="primary">Create room</button>
+      <div id="createdInfo"></div>
+    </div>
+    <div id="joinBox" class="subpanel hidden">
+      <h2>Join a game</h2>
+      <label>Room code<input id="roomCode" placeholder="Example: A1B2C3" maxlength="6"></label>
+      <label>Your name<input id="playerName" placeholder="Enter your name" maxlength="30"></label>
+      <button id="joinGame" class="primary">Join room</button>
+    </div>
+    <div id="homeMessage" class="message"></div>
+  </section>
+
+  <section id="playerView" class="hidden">
+    <div class="topline"><div><div class="eyebrow">PLAYER ROOM</div><h1 id="playerTitle">Room</h1></div><button id="playerRefresh" class="smallbtn">Refresh</button></div>
+    <div class="grid two">
+      <div class="panel"><div class="eyebrow">YOUR SCORE</div><div class="score" id="myScore">0</div><div id="myName" class="muted"></div></div>
+      <div class="panel"><div class="eyebrow">GAME PHASE</div><h2 id="playerPhase">Waiting</h2><div id="playerStatus" class="muted"></div></div>
+    </div>
+    <div class="panel">
+      <h2>Your secret mission</h2>
+      <div id="myTask" class="taskbox">Waiting for the Game Master to start your turn.</div>
+      <button id="taskDone" class="primary hidden">Task Done – Report to GM</button>
+      <p class="muted tiny" id="taskNote"></p>
+    </div>
+    <div class="panel"><h2>Players</h2><div id="playerList"></div></div>
+    <div class="panel"><h2>Game activity</h2><div id="playerEvents"></div></div>
+    <button id="leavePlayer" class="secondary">Back to home</button>
+  </section>
+
+  <section id="gmView" class="hidden">
+    <div class="topline"><div><div class="eyebrow">GAME MASTER</div><h1 id="gmTitle">Room</h1></div><button id="gmRefresh" class="smallbtn">Refresh</button></div>
+    <div class="panel">
+      <div class="row between"><h2>Game control</h2><span id="gmStatus" class="pill">Lobby</span></div>
+      <div class="grid two">
+        <button id="phaseBefore" class="secondary">Start Before Dinner</button>
+        <button id="phaseAfter" class="secondary">Start After Dinner Served</button>
+      </div>
+      <label>Mission duration (minutes)<input id="duration" type="number" min="1" max="120" value="10"></label>
+      <button id="startTurn" class="primary">Start next random turn</button>
+      <div id="activeMission" class="taskbox">No active turn.</div>
+      <button id="endGame" class="danger">End game</button>
+    </div>
+    <div class="panel"><h2>Players and scores</h2><div id="gmPlayers"></div></div>
+    <div class="panel"><h2>Pending caught reports</h2><div id="reports"></div></div>
+    <div class="panel"><h2>Completion awaiting GM review</h2><div id="completionReview"></div></div>
+    <div class="panel">
+      <h2>Add a mission</h2>
+      <label>Mission phase<select id="newTaskPhase"><option value="before">Before Dinner</option><option value="after">After Dinner Served</option></select></label>
+      <label>Mission description<textarea id="newTaskDescription" placeholder="Write a secret mission..."></textarea></label>
+      <label>Category<input id="newTaskCategory" value="custom"></label>
+      <button id="addTask" class="secondary">Add mission to library</button>
+    </div>
+    <div class="panel"><h2>Game activity</h2><div id="gmEvents"></div></div>
+    <button id="leaveGM" class="secondary">Back to home</button>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
